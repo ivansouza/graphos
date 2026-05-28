@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Flavour Graph - Potato</title>
+<title>Grafo de Sabores - Batata</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -29,7 +29,7 @@
     z-index: 100;
     gap: 8px;
   }
-  .header h1 { font-size: 14px; color: #58a6ff; font-weight: 700; white-space: nowrap; }
+  .header h1 { font-size: 14px; color: #f0883e; font-weight: 700; white-space: nowrap; }
   .header .search-box {
     flex: 1;
     max-width: 200px;
@@ -44,7 +44,7 @@
     color: #c9d1d9;
     font-size: 12px;
   }
-  .header .search-box input:focus { outline: none; border-color: #58a6ff; }
+  .header .search-box input:focus { outline: none; border-color: #f0883e; }
   .header .search-box .icon { position: absolute; left: 6px; top: 4px; color: #8b949e; font-size: 12px; }
   .header .badge { font-size: 10px; color: #8b949e; white-space: nowrap; }
   .header .badge strong { color: #c9d1d9; }
@@ -83,7 +83,7 @@
     overflow-y: auto;
     z-index: 10;
   }
-  .sidebar h2 { font-size: 12px; color: #58a6ff; margin-bottom: 6px; }
+  .sidebar h2 { font-size: 12px; color: #f0883e; margin-bottom: 6px; }
   .sidebar .search-side {
     width: 100%;
     padding: 4px 8px;
@@ -104,7 +104,7 @@
     font-size: 10px;
     cursor: pointer;
   }
-  .sidebar .tab.active { background: #1f6feb; color: white; border-color: #1f6feb; }
+  .sidebar .tab.active { background: #f0883e; color: white; border-color: #f0883e; }
   .sidebar .count { font-size: 10px; color: #8b949e; margin-bottom: 6px; }
   .sidebar .ingredient-list { list-style: none; }
   .sidebar .ingredient-item {
@@ -150,12 +150,12 @@
 <body>
 
 <div class="header">
-  <h1>Flavour Graph</h1>
+  <h1>Grafo de Sabores</h1>
   <div class="search-box">
     <span class="icon">&#128269;</span>
-    <input type="text" value="Potato" placeholder="Search...">
+    <input type="text" value="Batata" placeholder="Buscar ingredientes...">
   </div>
-  <div class="badge"><strong id="totalCount">78</strong> ingredients</div>
+  <div class="badge"><strong id="totalCount">78</strong> ingredientes</div>
   <div class="controls">
     <button onclick="zoomIn()">+</button>
     <button onclick="zoomOut()">-</button>
@@ -166,13 +166,13 @@
 <div id="graph"></div>
 
 <div class="sidebar">
-  <h2>Ingredients</h2>
-  <input class="search-side" type="text" placeholder="Search..." oninput="filterIngredients(this.value)">
+  <h2>Ingredientes</h2>
+  <input class="search-side" type="text" placeholder="Buscar..." oninput="filterIngredients(this.value)">
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('all',this)">All</button>
-    <button class="tab" onclick="switchTab('popular',this)">Popular</button>
+    <button class="tab active" onclick="switchTab('all',this)">Todos</button>
+    <button class="tab" onclick="switchTab('popular',this)">Populares</button>
   </div>
-  <div class="count" id="ingredientCount">78 ingredients</div>
+  <div class="count" id="ingredientCount">78 ingredientes</div>
   <ul class="ingredient-list" id="ingredientList"></ul>
 </div>
 
@@ -180,90 +180,118 @@
 
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <script>
+// Ingredientes em portugues
 const ingredients = [
-  "Beef", "Chicken", "Pasta", "Tomato", "Pork", "Bread", "Chili", "Bean", "Onion",
-  "Potato", "Mustard", "Apple", "Rice", "Sausage", "Chicken Stock", "Salad Green",
-  "Chocolate", "Bell Pepper", "Corn", "Flour", "Beef Stock", "Cheddar", "Squash",
-  "Cherry", "Pineapple", "Lamb", "Turkey", "Dark Chocolate", "Garlic", "Hot Sauce",
-  "Peach", "Sugar", "Coffee", "Crab", "Lemon", "Mushroom", "Breadcrumbs", "Coconut",
-  "Olive", "Almond", "Strawberry", "Veal", "Bacon", "Cream", "Gherkin", "Orange",
-  "Shrimp", "Tuna", "Coriander", "Green Pea", "Margarine", "Milk", "Raspberry",
-  "Oats", "Mozzarella", "Yogurt", "Ginger", "Yeast", "Basil", "Ham", "Oil",
-  "Salmon", "Butter", "Grape", "Green Bean", "Italian Sausage", "Parsley", "Soy Sauce",
-  "Swiss Cheese", "American Cheese", "Tortilla", "Macaroni", "Pickled Jalapeno",
-  "Broccoli", "Carrot", "Cheese"
+  "Carne", "Frango", "Massa", "Tomate", "Porco", "Pao", "Pimenta", "Feijao", "Cebola",
+  "Batata", "Mostarda", "Maca", "Arroz", "Linguica", "Caldo Frango", "Salada Verde",
+  "Chocolate", "Pimentao", "Milho", "Farinha", "Caldo Carne", "Cheddar", "Abobora",
+  "Cereja", "Abacaxi", "Cordeiro", "Peru", "Chocolate Amargo", "Alho", "Molho Picante",
+  "Pessego", "Acucar", "Cafe", "Caranguejo", "Limao", "Cogumelo", "Farinha de Rosca",
+  "Coco", "Azeitona", "Amendoa", "Morango", "Vitelone", "Bacon", "Creme de Leite",
+  "Pepino", "Laranja", "Camarão", "Atum", "Coentro", "Ervilha", "Margarina", "Leite",
+  "Framboesa", "Aveia", "Mussarela", "Iogurte", "Gengibre", "Fermento", "Manjericao",
+  "Presunto", "Oleo", "Salmao", "Manteiga", "Uva", "Vagem", "Linguica Italiana",
+  "Salsa", "Molho de Soja", "Queijo Suico", "Queijo Americano", "Tortilha", "Macarrao",
+  "Jalapeno em Conserva", "Brocolis", "Cenoura", "Queijo"
 ];
 
 const nodes = [
-  { id: "Potato", group: "center" },
-  { id: "Onion", group: "first" },
+  { id: "Batata", group: "center" },
+  { id: "Cebola", group: "first" },
   { id: "Bacon", group: "first" },
-  { id: "Sausage", group: "first" },
-  { id: "Beef", group: "first" },
-  { id: "Chicken", group: "first" },
-  { id: "Turkey", group: "first" },
-  { id: "Tomato", group: "second" },
-  { id: "Pork", group: "second" },
-  { id: "Bean", group: "second" },
-  { id: "Rice", group: "second" },
-  { id: "Green Pea", group: "second" },
-  { id: "Broccoli", group: "second" },
-  { id: "Swiss Cheese", group: "second" },
-  { id: "American Cheese", group: "second" },
-  { id: "Tortilla", group: "second" },
-  { id: "Ham", group: "second" },
+  { id: "Linguica", group: "first" },
+  { id: "Carne", group: "first" },
+  { id: "Frango", group: "first" },
+  { id: "Peru", group: "first" },
+  { id: "Tomate", group: "second" },
+  { id: "Porco", group: "second" },
+  { id: "Feijao", group: "second" },
+  { id: "Arroz", group: "second" },
+  { id: "Ervilha", group: "second" },
+  { id: "Brocolis", group: "second" },
+  { id: "Queijo Suico", group: "second" },
+  { id: "Queijo Americano", group: "second" },
+  { id: "Tortilha", group: "second" },
+  { id: "Presunto", group: "second" },
   { id: "Cheddar", group: "second" },
-  { id: "Bread", group: "second" },
-  { id: "Pasta", group: "second" },
-  { id: "Macaroni", group: "second" },
-  { id: "Pickled Jalapeno", group: "second" },
-  { id: "Cheese", group: "second" },
-  { id: "Chicken Stock", group: "second" },
-  { id: "Breadcrumbs", group: "second" },
-  { id: "Veal", group: "second" },
-  { id: "Garlic", group: "second" },
-  { id: "Crab", group: "second" },
-  { id: "Carrot", group: "third" },
-  { id: "Green Bean", group: "third" },
+  { id: "Pao", group: "second" },
+  { id: "Massa", group: "second" },
+  { id: "Macarrao", group: "second" },
+  { id: "Jalapeno em Conserva", group: "second" },
+  { id: "Queijo", group: "second" },
+  { id: "Caldo Frango", group: "second" },
+  { id: "Farinha de Rosca", group: "second" },
+  { id: "Vitelone", group: "second" },
+  { id: "Alho", group: "second" },
+  { id: "Caranguejo", group: "second" },
+  { id: "Cenoura", group: "third" },
+  { id: "Vagem", group: "third" },
 ];
 
 const links = [
-  { source: "Potato", target: "Onion" },
-  { source: "Potato", target: "Bacon" },
-  { source: "Potato", target: "Sausage" },
-  { source: "Potato", target: "Beef" },
-  { source: "Potato", target: "Chicken" },
-  { source: "Potato", target: "Turkey" },
-  { source: "Onion", target: "Tomato" },
-  { source: "Onion", target: "Pork" },
-  { source: "Onion", target: "Bean" },
-  { source: "Onion", target: "Rice" },
-  { source: "Onion", target: "Green Pea" },
-  { source: "Onion", target: "Broccoli" },
-  { source: "Bacon", target: "Swiss Cheese" },
-  { source: "Bacon", target: "American Cheese" },
-  { source: "Bacon", target: "Tortilla" },
-  { source: "Bacon", target: "Ham" },
+  { source: "Batata", target: "Cebola" },
+  { source: "Batata", target: "Bacon" },
+  { source: "Batata", target: "Linguica" },
+  { source: "Batata", target: "Carne" },
+  { source: "Batata", target: "Frango" },
+  { source: "Batata", target: "Peru" },
+  { source: "Cebola", target: "Tomate" },
+  { source: "Cebola", target: "Porco" },
+  { source: "Cebola", target: "Feijao" },
+  { source: "Cebola", target: "Arroz" },
+  { source: "Cebola", target: "Ervilha" },
+  { source: "Cebola", target: "Brocolis" },
+  { source: "Bacon", target: "Queijo Suico" },
+  { source: "Bacon", target: "Queijo Americano" },
+  { source: "Bacon", target: "Tortilha" },
+  { source: "Bacon", target: "Presunto" },
   { source: "Bacon", target: "Cheddar" },
-  { source: "Sausage", target: "Bread" },
-  { source: "Sausage", target: "Pasta" },
-  { source: "Sausage", target: "Macaroni" },
-  { source: "Sausage", target: "Pickled Jalapeno" },
-  { source: "Sausage", target: "Cheese" },
-  { source: "Chicken", target: "Chicken Stock" },
-  { source: "Chicken", target: "Breadcrumbs" },
-  { source: "Chicken", target: "Veal" },
-  { source: "Chicken", target: "Garlic" },
-  { source: "Chicken", target: "Crab" },
-  { source: "Green Pea", target: "Carrot" },
-  { source: "Green Pea", target: "Green Bean" },
+  { source: "Linguica", target: "Pao" },
+  { source: "Linguica", target: "Massa" },
+  { source: "Linguica", target: "Macarrao" },
+  { source: "Linguica", target: "Jalapeno em Conserva" },
+  { source: "Linguica", target: "Queijo" },
+  { source: "Frango", target: "Caldo Frango" },
+  { source: "Frango", target: "Farinha de Rosca" },
+  { source: "Frango", target: "Vitelone" },
+  { source: "Frango", target: "Alho" },
+  { source: "Frango", target: "Caranguejo" },
+  { source: "Ervilha", target: "Cenoura" },
+  { source: "Ervilha", target: "Vagem" },
 ];
 
-const colors = {
-  center: "#f0883e",
-  first: "#58a6ff",
-  second: "#3fb950",
-  third: "#8b949e",
+// Cores individuais para cada ingrediente
+const nodeColors = {
+  Batata: "#f0883e",
+  Cebola: "#d4a574",
+  Bacon: "#e34c26",
+  Linguica: "#c9513a",
+  Carne: "#8b3a3a",
+  Frango: "#d4a06a",
+  Peru: "#b8864e",
+  Tomate: "#e74c3c",
+  Porco: "#c97a5e",
+  Feijao: "#2d5016",
+  Arroz: "#f5f5dc",
+  Ervilha: "#6b8e23",
+  Brocolis: "#2e8b57",
+  "Queijo Suico": "#f0e68c",
+  "Queijo Americano": "#ffd700",
+  Tortilha: "#deb887",
+  Presunto: "#cd5c5c",
+  Cheddar: "#ff8c00",
+  Pao: "#d2b48c",
+  Massa: "#f4a460",
+  Macarrao: "#e8c87a",
+  "Jalapeno em Conserva": "#556b2f",
+  Queijo: "#ffd700",
+  "Caldo Frango": "#cd853f",
+  "Farinha de Rosca": "#deb887",
+  Vitelone: "#bc8f8f",
+  Alho: "#f5f5dc",
+  Caranguejo: "#ff6347",
+  Cenoura: "#ff8c00",
+  Vagem: "#6b8e23",
 };
 
 let svg, g, zoom, simulation, link, node;
@@ -288,7 +316,7 @@ function initGraph() {
     .force("link", d3.forceLink(links).id(d => d.id).distance(d => {
       const s = typeof d.source === 'object' ? d.source.id : d.source;
       const t = typeof d.target === 'object' ? d.target.id : d.target;
-      return (s === "Potato" || t === "Potato") ? 100 : 80;
+      return (s === "Batata" || t === "Batata") ? 100 : 80;
     }))
     .force("charge", d3.forceManyBody().strength(d => d.group === "center" ? -500 : -200))
     .force("center", d3.forceCenter(w / 2, h / 2))
@@ -325,7 +353,7 @@ function initGraph() {
 
   node.append("circle")
     .attr("r", d => d.group === "center" ? 28 : d.group === "first" ? 18 : 12)
-    .attr("fill", d => colors[d.group] || "#8b949e")
+    .attr("fill", d => nodeColors[d.id] || "#8b949e")
     .attr("stroke", "#0d1117")
     .attr("stroke-width", 2.5);
 
@@ -350,7 +378,8 @@ function initGraph() {
     tooltip.style.display = "block";
     tooltip.style.left = Math.min(e.clientX + 10, window.innerWidth - 210) + "px";
     tooltip.style.top = Math.min(e.clientY - 10, window.innerHeight - 30) + "px";
-    tooltip.textContent = d.id + (d.group === "center" ? " - Central ingredient" : d.group === "first" ? " - Pairs well with Potato" : " - Related ingredient");
+    const desc = d.group === "center" ? "Ingrediente central" : d.group === "first" ? "Combina com Batata" : "Ingrediente relacionado";
+    tooltip.textContent = d.id + " - " + desc;
   });
 
   node.on("mouseout", () => {
@@ -368,7 +397,6 @@ function initGraph() {
   });
 }
 
-// Resize handler
 let resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
@@ -389,12 +417,11 @@ function buildIngredientList() {
   ingredients.forEach(name => {
     const li = document.createElement("li");
     li.className = "ingredient-item";
-    const n = nodes.find(x => x.id === name);
-    const color = n ? colors[n.group] : "#8b949e";
+    const color = nodeColors[name] || "#8b949e";
     li.innerHTML = `<span class="dot" style="background:${color}"></span>${name}`;
     list.appendChild(li);
   });
-  document.getElementById("ingredientCount").textContent = `${ingredients.length} ingredients`;
+  document.getElementById("ingredientCount").textContent = `${ingredients.length} ingredientes`;
   document.getElementById("totalCount").textContent = ingredients.length;
 }
 buildIngredientList();
