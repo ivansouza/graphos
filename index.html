@@ -2,125 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Flavour Graph - Potato</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
+  html, body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: #0d1117;
     color: #c9d1d9;
     overflow: hidden;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
+    position: fixed;
   }
   .header {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    height: 48px;
+    height: 44px;
     background: #161b22;
     border-bottom: 1px solid #30363d;
     display: flex;
     align-items: center;
-    padding: 0 16px;
+    padding: 0 10px;
     z-index: 100;
-    gap: 12px;
+    gap: 8px;
   }
-  .header h1 { font-size: 16px; color: #58a6ff; font-weight: 700; }
+  .header h1 { font-size: 14px; color: #58a6ff; font-weight: 700; white-space: nowrap; }
   .header .search-box {
     flex: 1;
-    max-width: 300px;
+    max-width: 200px;
     position: relative;
   }
   .header .search-box input {
     width: 100%;
-    padding: 6px 12px 6px 32px;
+    padding: 4px 8px 4px 24px;
     background: #0d1117;
     border: 1px solid #30363d;
-    border-radius: 6px;
+    border-radius: 4px;
     color: #c9d1d9;
-    font-size: 13px;
+    font-size: 12px;
   }
   .header .search-box input:focus { outline: none; border-color: #58a6ff; }
-  .header .search-box .icon { position: absolute; left: 8px; top: 6px; color: #8b949e; font-size: 14px; }
-  .header .badge { font-size: 11px; color: #8b949e; }
+  .header .search-box .icon { position: absolute; left: 6px; top: 4px; color: #8b949e; font-size: 12px; }
+  .header .badge { font-size: 10px; color: #8b949e; white-space: nowrap; }
   .header .badge strong { color: #c9d1d9; }
-  .header .controls { display: flex; gap: 6px; margin-left: auto; }
+  .header .controls { display: flex; gap: 4px; }
   .header .controls button {
     background: #21262d;
     border: 1px solid #30363d;
     color: #c9d1d9;
-    padding: 4px 10px;
-    border-radius: 4px;
+    padding: 2px 8px;
+    border-radius: 3px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11px;
   }
   .header .controls button:hover { background: #30363d; }
-  #graph { width: 100%; height: 100vh; }
+  #graph {
+    position: fixed;
+    top: 44px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  #graph svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
   .sidebar {
     position: fixed;
     right: 0;
-    top: 48px;
-    width: 260px;
-    height: calc(100vh - 48px);
+    top: 44px;
+    width: 220px;
+    bottom: 0;
     background: #161b22;
     border-left: 1px solid #30363d;
-    padding: 12px;
+    padding: 8px;
     overflow-y: auto;
     z-index: 10;
   }
-  .sidebar h2 { font-size: 13px; color: #58a6ff; margin-bottom: 8px; }
+  .sidebar h2 { font-size: 12px; color: #58a6ff; margin-bottom: 6px; }
   .sidebar .search-side {
     width: 100%;
-    padding: 6px 10px;
+    padding: 4px 8px;
     background: #0d1117;
     border: 1px solid #30363d;
-    border-radius: 6px;
+    border-radius: 4px;
     color: #c9d1d9;
-    font-size: 12px;
-    margin-bottom: 8px;
+    font-size: 11px;
+    margin-bottom: 6px;
   }
-  .sidebar .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .sidebar .tabs { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
   .sidebar .tab {
-    padding: 3px 10px;
-    border-radius: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
     border: 1px solid #30363d;
     background: transparent;
     color: #8b949e;
-    font-size: 11px;
+    font-size: 10px;
     cursor: pointer;
   }
   .sidebar .tab.active { background: #1f6feb; color: white; border-color: #1f6feb; }
-  .sidebar .count { font-size: 11px; color: #8b949e; margin-bottom: 8px; }
+  .sidebar .count { font-size: 10px; color: #8b949e; margin-bottom: 6px; }
   .sidebar .ingredient-list { list-style: none; }
   .sidebar .ingredient-item {
-    padding: 4px 8px;
-    border-radius: 4px;
+    padding: 3px 6px;
+    border-radius: 3px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
   .sidebar .ingredient-item:hover { background: #1c2128; }
   .sidebar .ingredient-item .dot {
-    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
   }
   .tooltip {
-    position: absolute;
+    position: fixed;
     background: #1c2128;
     border: 1px solid #30363d;
-    border-radius: 6px;
-    padding: 6px 10px;
+    border-radius: 4px;
+    padding: 4px 8px;
     font-size: 11px;
     pointer-events: none;
     display: none;
     z-index: 50;
     color: #c9d1d9;
+    max-width: 200px;
   }
-  @media (max-width: 768px) {
-    .sidebar { width: 180px; }
+  @media (max-width: 600px) {
+    .sidebar { width: 160px; padding: 6px; }
+    .sidebar .ingredient-item { font-size: 10px; }
+    .header h1 { font-size: 12px; }
+    .header .search-box { max-width: 120px; }
+    .header .badge { display: none; }
+  }
+  @media (max-width: 400px) {
+    .sidebar { width: 130px; }
+    .sidebar h2 { font-size: 11px; }
+    .header .controls button { padding: 2px 5px; font-size: 10px; }
   }
 </style>
 </head>
@@ -130,13 +153,13 @@
   <h1>Flavour Graph</h1>
   <div class="search-box">
     <span class="icon">&#128269;</span>
-    <input type="text" value="Potato" placeholder="Search ingredients...">
+    <input type="text" value="Potato" placeholder="Search...">
   </div>
-  <div class="badge"><strong>1032</strong> ingredients available</div>
+  <div class="badge"><strong id="totalCount">78</strong> ingredients</div>
   <div class="controls">
     <button onclick="zoomIn()">+</button>
     <button onclick="zoomOut()">-</button>
-    <button onclick="resetZoom()">Reset</button>
+    <button onclick="resetZoom()">R</button>
   </div>
 </div>
 
@@ -144,12 +167,12 @@
 
 <div class="sidebar">
   <h2>Ingredients</h2>
-  <input class="search-side" type="text" placeholder="Search ingredients..." oninput="filterIngredients(this.value)">
+  <input class="search-side" type="text" placeholder="Search..." oninput="filterIngredients(this.value)">
   <div class="tabs">
     <button class="tab active" onclick="switchTab('all',this)">All</button>
     <button class="tab" onclick="switchTab('popular',this)">Popular</button>
   </div>
-  <div class="count" id="ingredientCount">1032 ingredients available</div>
+  <div class="count" id="ingredientCount">78 ingredients</div>
   <ul class="ingredient-list" id="ingredientList"></ul>
 </div>
 
@@ -171,80 +194,67 @@ const ingredients = [
   "Broccoli", "Carrot", "Cheese"
 ];
 
-// Graph data - Potato central
 const nodes = [
-  { id: "Potato", group: "center", desc: "Potato - Central ingredient" },
-  // First level connections from Potato
-  { id: "Onion", group: "first", desc: "Pairs well with Potato" },
-  { id: "Bacon", group: "first", desc: "Pairs well with Potato" },
-  { id: "Sausage", group: "first", desc: "Pairs well with Potato" },
-  { id: "Beef", group: "first", desc: "Pairs well with Potato" },
-  { id: "Chicken", group: "first", desc: "Pairs well with Potato" },
-  { id: "Turkey", group: "first", desc: "Pairs well with Potato" },
-  // Second level - Onion connections
-  { id: "Tomato", group: "second", desc: "Pairs with Onion" },
-  { id: "Pork", group: "second", desc: "Pairs with Onion" },
-  { id: "Bean", group: "second", desc: "Pairs with Onion" },
-  { id: "Rice", group: "second", desc: "Pairs with Onion" },
-  { id: "Green Pea", group: "second", desc: "Pairs with Onion" },
-  { id: "Broccoli", group: "second", desc: "Pairs with Onion" },
-  // Second level - Bacon connections
-  { id: "Swiss Cheese", group: "second", desc: "Pairs with Bacon" },
-  { id: "American Cheese", group: "second", desc: "Pairs with Bacon" },
-  { id: "Tortilla", group: "second", desc: "Pairs with Bacon" },
-  { id: "Ham", group: "second", desc: "Pairs with Bacon" },
-  { id: "Cheddar", group: "second", desc: "Pairs with Bacon" },
-  // Second level - Sausage connections
-  { id: "Bread", group: "second", desc: "Pairs with Sausage" },
-  { id: "Pasta", group: "second", desc: "Pairs with Sausage" },
-  { id: "Macaroni", group: "second", desc: "Pairs with Sausage" },
-  { id: "Pickled Jalapeno", group: "second", desc: "Pairs with Sausage" },
-  { id: "Cheese", group: "second", desc: "Pairs with Sausage" },
-  // Second level - Chicken connections
-  { id: "Chicken Stock", group: "second", desc: "Pairs with Chicken" },
-  { id: "Breadcrumbs", group: "second", desc: "Pairs with Chicken" },
-  { id: "Veal", group: "second", desc: "Pairs with Chicken" },
-  { id: "Garlic", group: "second", desc: "Pairs with Chicken" },
-  { id: "Crab", group: "second", desc: "Pairs with Chicken" },
-  // Third level - Green Pea connections
-  { id: "Carrot", group: "third", desc: "Pairs with Green Pea" },
-  { id: "Green Bean", group: "third", desc: "Pairs with Green Pea" },
+  { id: "Potato", group: "center" },
+  { id: "Onion", group: "first" },
+  { id: "Bacon", group: "first" },
+  { id: "Sausage", group: "first" },
+  { id: "Beef", group: "first" },
+  { id: "Chicken", group: "first" },
+  { id: "Turkey", group: "first" },
+  { id: "Tomato", group: "second" },
+  { id: "Pork", group: "second" },
+  { id: "Bean", group: "second" },
+  { id: "Rice", group: "second" },
+  { id: "Green Pea", group: "second" },
+  { id: "Broccoli", group: "second" },
+  { id: "Swiss Cheese", group: "second" },
+  { id: "American Cheese", group: "second" },
+  { id: "Tortilla", group: "second" },
+  { id: "Ham", group: "second" },
+  { id: "Cheddar", group: "second" },
+  { id: "Bread", group: "second" },
+  { id: "Pasta", group: "second" },
+  { id: "Macaroni", group: "second" },
+  { id: "Pickled Jalapeno", group: "second" },
+  { id: "Cheese", group: "second" },
+  { id: "Chicken Stock", group: "second" },
+  { id: "Breadcrumbs", group: "second" },
+  { id: "Veal", group: "second" },
+  { id: "Garlic", group: "second" },
+  { id: "Crab", group: "second" },
+  { id: "Carrot", group: "third" },
+  { id: "Green Bean", group: "third" },
 ];
 
 const links = [
-  // Potato connections
   { source: "Potato", target: "Onion" },
   { source: "Potato", target: "Bacon" },
   { source: "Potato", target: "Sausage" },
   { source: "Potato", target: "Beef" },
   { source: "Potato", target: "Chicken" },
   { source: "Potato", target: "Turkey" },
-  // Onion connections
   { source: "Onion", target: "Tomato" },
   { source: "Onion", target: "Pork" },
   { source: "Onion", target: "Bean" },
   { source: "Onion", target: "Rice" },
   { source: "Onion", target: "Green Pea" },
   { source: "Onion", target: "Broccoli" },
-  // Bacon connections
   { source: "Bacon", target: "Swiss Cheese" },
   { source: "Bacon", target: "American Cheese" },
   { source: "Bacon", target: "Tortilla" },
   { source: "Bacon", target: "Ham" },
   { source: "Bacon", target: "Cheddar" },
-  // Sausage connections
   { source: "Sausage", target: "Bread" },
   { source: "Sausage", target: "Pasta" },
   { source: "Sausage", target: "Macaroni" },
   { source: "Sausage", target: "Pickled Jalapeno" },
   { source: "Sausage", target: "Cheese" },
-  // Chicken connections
   { source: "Chicken", target: "Chicken Stock" },
   { source: "Chicken", target: "Breadcrumbs" },
   { source: "Chicken", target: "Veal" },
   { source: "Chicken", target: "Garlic" },
   { source: "Chicken", target: "Crab" },
-  // Green Pea connections
   { source: "Green Pea", target: "Carrot" },
   { source: "Green Pea", target: "Green Bean" },
 ];
@@ -256,127 +266,136 @@ const colors = {
   third: "#8b949e",
 };
 
-const width = window.innerWidth - 260;
-const height = window.innerHeight - 48;
+let svg, g, zoom, simulation, link, node;
 
-const svg = d3.select("#graph").append("svg")
-  .attr("width", width)
-  .attr("height", height);
+function initGraph() {
+  const container = document.getElementById("graph");
+  const rect = container.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
 
-const g = svg.append("g");
+  d3.select("#graph").selectAll("svg").remove();
 
-const zoom = d3.zoom().scaleExtent([0.3, 3]).on("zoom", (e) => {
-  g.attr("transform", e.transform);
+  svg = d3.select("#graph").append("svg");
+  g = svg.append("g");
+
+  zoom = d3.zoom().scaleExtent([0.3, 3]).on("zoom", (e) => {
+    g.attr("transform", e.transform);
+  });
+  svg.call(zoom);
+
+  simulation = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(d => {
+      const s = typeof d.source === 'object' ? d.source.id : d.source;
+      const t = typeof d.target === 'object' ? d.target.id : d.target;
+      return (s === "Potato" || t === "Potato") ? 100 : 80;
+    }))
+    .force("charge", d3.forceManyBody().strength(d => d.group === "center" ? -500 : -200))
+    .force("center", d3.forceCenter(w / 2, h / 2))
+    .force("collision", d3.forceCollide(d => d.group === "center" ? 50 : 25));
+
+  link = g.append("g")
+    .selectAll("line")
+    .data(links)
+    .join("line")
+    .attr("stroke", "#30363d")
+    .attr("stroke-width", 1.5)
+    .attr("stroke-opacity", 0.5);
+
+  node = g.append("g")
+    .selectAll("g")
+    .data(nodes)
+    .join("g")
+    .call(d3.drag()
+      .on("start", (e, d) => {
+        if (!e.active) simulation.alphaTarget(0.3).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+      })
+      .on("drag", (e, d) => {
+        d.fx = e.x;
+        d.fy = e.y;
+      })
+      .on("end", (e, d) => {
+        if (!e.active) simulation.alphaTarget(0);
+        d.fx = null;
+        d.fy = null;
+      })
+    );
+
+  node.append("circle")
+    .attr("r", d => d.group === "center" ? 28 : d.group === "first" ? 18 : 12)
+    .attr("fill", d => colors[d.group] || "#8b949e")
+    .attr("stroke", "#0d1117")
+    .attr("stroke-width", 2.5);
+
+  node.append("text")
+    .text("+")
+    .attr("x", d => d.group === "center" ? 32 : 20)
+    .attr("y", -2)
+    .attr("fill", "#8b949e")
+    .attr("font-size", d => d.group === "center" ? 16 : 12)
+    .attr("font-weight", "bold");
+
+  node.append("text")
+    .text(d => d.id)
+    .attr("x", d => d.group === "center" ? 36 : d.group === "first" ? 24 : 18)
+    .attr("y", 4)
+    .attr("fill", "#c9d1d9")
+    .attr("font-size", d => d.group === "center" ? 14 : d.group === "first" ? 12 : 10)
+    .attr("font-weight", d => d.group === "center" ? "bold" : "normal");
+
+  node.on("mouseover", (e, d) => {
+    const tooltip = document.getElementById("tooltip");
+    tooltip.style.display = "block";
+    tooltip.style.left = Math.min(e.clientX + 10, window.innerWidth - 210) + "px";
+    tooltip.style.top = Math.min(e.clientY - 10, window.innerHeight - 30) + "px";
+    tooltip.textContent = d.id + (d.group === "center" ? " - Central ingredient" : d.group === "first" ? " - Pairs well with Potato" : " - Related ingredient");
+  });
+
+  node.on("mouseout", () => {
+    document.getElementById("tooltip").style.display = "none";
+  });
+
+  simulation.on("tick", () => {
+    link
+      .attr("x1", d => d.source.x)
+      .attr("y1", d => d.source.y)
+      .attr("x2", d => d.target.x)
+      .attr("y2", d => d.target.y);
+
+    node.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+}
+
+// Resize handler
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const container = document.getElementById("graph");
+    const rect = container.getBoundingClientRect();
+    svg.attr("width", rect.width).attr("height", rect.height);
+    simulation.force("center", d3.forceCenter(rect.width / 2, rect.height / 2));
+    simulation.alpha(0.3).restart();
+  }, 200);
 });
-svg.call(zoom);
 
-const simulation = d3.forceSimulation(nodes)
-  .force("link", d3.forceLink(links).id(d => d.id).distance(d => {
-    if (d.source.id === "Potato" || d.target.id === "Potato") return 100;
-    return 80;
-  }))
-  .force("charge", d3.forceManyBody().strength(d => d.group === "center" ? -500 : -200))
-  .force("center", d3.forceCenter(width / 2, height / 2))
-  .force("collision", d3.forceCollide(d => d.group === "center" ? 50 : 25));
+initGraph();
 
-const link = g.append("g")
-  .selectAll("line")
-  .data(links)
-  .join("line")
-  .attr("stroke", "#30363d")
-  .attr("stroke-width", 1.5)
-  .attr("stroke-opacity", 0.5);
-
-const node = g.append("g")
-  .selectAll("g")
-  .data(nodes)
-  .join("g")
-  .call(d3.drag()
-    .on("start", (e, d) => {
-      if (!e.active) simulation.alphaTarget(0.3).restart();
-      d.fx = d.x;
-      d.fy = d.y;
-    })
-    .on("drag", (e, d) => {
-      d.fx = e.x;
-      d.fy = e.y;
-    })
-    .on("end", (e, d) => {
-      if (!e.active) simulation.alphaTarget(0);
-      d.fx = null;
-      d.fy = null;
-    })
-  );
-
-node.append("circle")
-  .attr("r", d => d.group === "center" ? 28 : d.group === "first" ? 18 : 12)
-  .attr("fill", d => colors[d.group] || "#8b949e")
-  .attr("stroke", "#0d1117")
-  .attr("stroke-width", 2.5);
-
-// Plus sign on each node
-node.append("text")
-  .text("+")
-  .attr("x", d => d.group === "center" ? 32 : 20)
-  .attr("y", -2)
-  .attr("fill", "#8b949e")
-  .attr("font-size", d => d.group === "center" ? 16 : 12)
-  .attr("font-weight", "bold");
-
-node.append("text")
-  .text(d => d.id)
-  .attr("x", d => d.group === "center" ? 36 : d.group === "first" ? 24 : 18)
-  .attr("y", 4)
-  .attr("fill", "#c9d1d9")
-  .attr("font-size", d => d.group === "center" ? 14 : d.group === "first" ? 12 : 10)
-  .attr("font-weight", d => d.group === "center" ? "bold" : "normal");
-
-node.on("mouseover", (e, d) => {
-  const tooltip = d3.select("#tooltip");
-  tooltip.style("display", "block")
-    .style("left", (e.pageX + 10) + "px")
-    .style("top", (e.pageY - 10) + "px")
-    .text(d.desc || d.id);
-});
-
-node.on("mouseout", () => {
-  d3.select("#tooltip").style("display", "none");
-});
-
-simulation.on("tick", () => {
-  link
-    .attr("x1", d => d.source.x)
-    .attr("y1", d => d.source.y)
-    .attr("x2", d => d.target.x)
-    .attr("y2", d => d.target.y);
-
-  node.attr("transform", d => `translate(${d.x},${d.y})`);
-});
-
-// Sidebar
 function buildIngredientList() {
   const list = document.getElementById("ingredientList");
   list.innerHTML = "";
   ingredients.forEach(name => {
     const li = document.createElement("li");
     li.className = "ingredient-item";
-    const node = nodes.find(n => n.id === name);
-    const color = node ? colors[node.group] : "#8b949e";
+    const n = nodes.find(x => x.id === name);
+    const color = n ? colors[n.group] : "#8b949e";
     li.innerHTML = `<span class="dot" style="background:${color}"></span>${name}`;
-    li.onclick = () => {
-      const found = nodes.find(n => n.id === name);
-      if (found) {
-        const tooltip = d3.select("#tooltip");
-        tooltip.style("display", "block")
-          .style("left", "50%")
-          .style("top", "50%")
-          .text(found.desc || found.id);
-        setTimeout(() => tooltip.style("display", "none"), 2000);
-      }
-    };
     list.appendChild(li);
   });
-  document.getElementById("ingredientCount").textContent = `${ingredients.length} ingredients available`;
+  document.getElementById("ingredientCount").textContent = `${ingredients.length} ingredients`;
+  document.getElementById("totalCount").textContent = ingredients.length;
 }
 buildIngredientList();
 
@@ -392,15 +411,9 @@ function switchTab(tab, btn) {
   btn.classList.add("active");
 }
 
-function zoomIn() {
-  svg.transition().duration(300).call(zoom.scaleBy, 1.3);
-}
-function zoomOut() {
-  svg.transition().duration(300).call(zoom.scaleBy, 0.7);
-}
-function resetZoom() {
-  svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
-}
+function zoomIn() { svg.transition().duration(300).call(zoom.scaleBy, 1.3); }
+function zoomOut() { svg.transition().duration(300).call(zoom.scaleBy, 0.7); }
+function resetZoom() { svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity); }
 </script>
 </body>
 </html>
